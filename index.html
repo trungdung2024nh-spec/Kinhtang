@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE MAGIC OF 2027</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07091d;color:white;font-family:'Be Vietnam Pro',sans-serif}
+#app{position:relative;width:100%;height:100dvh;overflow:hidden;isolation:isolate}
+.page{position:absolute;inset:0;display:none;overflow:hidden;perspective:1200px}
+.page.active{display:flex}
+.scene{position:absolute;inset:0;overflow:hidden;transition:transform .85s cubic-bezier(.15,.8,.15,1)}
+.page.active .scene{animation:breathe 15s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.08) translateY(-1%)}}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#080a2580,transparent 35%,#05091b77);pointer-events:none}
+.content{position:absolute;z-index:40;top:6%;left:5%;right:5%;text-align:center;text-shadow:0 3px 15px #000;pointer-events:none}
+.eyebrow{font-size:clamp(13px,3.5vw,17px);letter-spacing:3px;font-weight:800;color:#ffe6a3;margin-bottom:14px}
+.content h1{font-family:'Cinzel',serif;font-size:clamp(30px,7.5vw,52px);line-height:1.22;margin:0 auto 18px;max-width:950px;color:#fff2cc;text-shadow:0 0 25px #ffce75aa,0 4px 15px #000}
+.content p{font-size:clamp(17px,4.4vw,23px);line-height:1.65;max-width:850px;margin:0 auto;color:#fff;font-weight:500;text-shadow:0 2px 12px #000}
+.signature{margin-top:17px;color:#ffe6a3;font-family:'Cinzel',serif;font-size:clamp(13px,3.3vw,17px);letter-spacing:3px;font-weight:700}
+
+#nextBtn{position:absolute;z-index:100;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:1px solid #ffe5a5;border-radius:40px;padding:15px 32px;color:#fff7df;background:linear-gradient(135deg,#b7834d99,#503b8dcc);backdrop-filter:blur(14px);font-weight:800;font-size:15px;letter-spacing:2px;box-shadow:0 0 25px #ffce7555;cursor:pointer}
+#nextBtn:active{transform:translateX(-50%) scale(.94)}
+#pageCount{position:absolute;z-index:100;bottom:28px;right:18px;font-size:13px;color:#ffffffbb;letter-spacing:2px}
+
+.spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff7c9;box-shadow:0 0 13px 3px #ffe6a0;animation:floatSpark var(--duration) ease-in-out infinite alternate;animation-delay:var(--delay);z-index:25;pointer-events:none}
+@keyframes floatSpark{0%{transform:translateY(20px) scale(.5);opacity:.15}100%{transform:translate(25px,-80px) scale(1.3);opacity:1}}
+
+/* TRANG 1 */
+#page1{align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#533d8b,#171c4c 50%,#050719)}
+.intro-stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 15% 20%,#fff,transparent),radial-gradient(2px 2px at 80% 15%,#fff,transparent),radial-gradient(1px 1px at 35% 70%,#fff,transparent),radial-gradient(2px 2px at 75% 80%,#fff,transparent);background-size:250px 220px;animation:starMove 30s linear infinite}
+@keyframes starMove{to{background-position:250px 220px}}
+.intro-title{position:absolute;top:8%;width:100%;text-align:center;z-index:10;padding:0 12px}
+.intro-title h1{font-family:'Cinzel',serif;font-size:clamp(32px,8vw,55px);color:#ffe8ad;text-shadow:0 0 25px #ffc85a;margin:0 0 14px}
+.intro-title p{font-size:clamp(13px,3.4vw,17px);letter-spacing:2px;color:#e8dcff}
+.intro-door{position:relative;width:min(65vw,270px);height:min(44vh,370px);perspective:1000px;z-index:5;margin-top:35px}
+.door-frame{position:absolute;inset:0;border:10px solid #c79b54;border-radius:130px 130px 8px 8px;background:linear-gradient(#f7d98c,#7e4c2e 50%,#211a37);box-shadow:0 0 35px #f5c66b,0 0 100px #a66cff77;overflow:hidden}
+.door-inner{position:absolute;inset:9px;border:2px solid #f6d58b;border-radius:120px 120px 4px 4px;background:radial-gradient(circle at 50% 35%,#fff2bd,#a46baf 25%,#24204d 75%)}
+.door-inner:after{content:"✦";position:absolute;font-size:70px;color:#fff2c0;left:50%;top:40%;transform:translate(-50%,-50%);text-shadow:0 0 30px white}
+.door-input{position:absolute;z-index:15;top:73%;left:50%;transform:translateX(-50%);width:min(86%,360px);text-align:center}
+.door-input input{width:100%;padding:16px;border-radius:30px;border:1px solid #f4d58c;background:#130f2dcc;color:white;text-align:center;outline:none;font-size:17px}
+.door-input input::placeholder{color:#d5c7e9}
+#startBtn{margin-top:14px;padding:15px 30px;border:0;border-radius:30px;background:linear-gradient(135deg,#ffe7a5,#c58a42);color:#38203d;font-weight:800;font-size:15px;letter-spacing:1px;box-shadow:0 0 25px #ffdb8b77;cursor:pointer}
+#nameError{color:#ffd3c9;font-size:13px;min-height:20px;margin-top:8px}
+
+/* CỬA THẾ GIỚI */
+.portal{position:absolute;z-index:60;left:50%;top:59%;width:min(53vw,245px);height:min(37vh,310px);min-height:190px;transform:translate(-50%,-50%);perspective:1400px;transform-style:preserve-3d;pointer-events:none}
+.portal-frame{position:absolute;inset:0;border:9px solid #e6bd71;border-radius:120px 120px 8px 8px;background:#3b2852;box-shadow:0 0 20px #ffdc9a,0 0 60px #f4c66a88,inset 0 0 20px #fff2bd;overflow:hidden}
+.portal-light{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#fff 0%,#fff2b7 12%,#a9eaff 35%,#8d70e6 65%,#281d60);animation:portalGlow 3s ease-in-out infinite alternate}
+@keyframes portalGlow{to{filter:brightness(1.5) saturate(1.5)}}
+.portal-light:after{content:"";position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg,transparent 0 15deg,#ffffff28 17deg,transparent 20deg);animation:rotateLight 20s linear infinite}
+@keyframes rotateLight{to{transform:rotate(360deg)}}
+.door-leaf{position:absolute;top:0;bottom:0;width:50%;z-index:5;background:linear-gradient(90deg,#5c352b,#a36b42 15%,#5d382d 30%,#9d7047 55%,#472a31);border:3px solid #f2d08a;box-shadow:inset 0 0 18px #120c24,0 0 20px #0008;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.1,1);backface-visibility:visible}
+.door-leaf:before{content:"";position:absolute;inset:12px 8px;border:2px solid #e7c17a;box-shadow:inset 0 0 12px #f6d98a55}
+.door-leaf:after{content:"✦";position:absolute;top:45%;color:#ffe7a8;font-size:25px;text-shadow:0 0 12px white}
+.door-left{left:0;transform-origin:left center;border-radius:110px 0 0 5px}
+.door-left:after{right:12px}
+.door-right{right:0;transform-origin:right center;border-radius:0 110px 5px 0}
+.door-right:after{left:12px}
+.portal.open .door-left{transform:rotateY(-112deg) translateZ(10px)}
+.portal.open .door-right{transform:rotateY(112deg) translateZ(10px)}
+.portal.travel{transition:transform .65s cubic-bezier(.12,.75,.1,1),opacity .55s;transform:translate(-50%,-50%) scale(3.8);opacity:0}
+.portal-halo{position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(ellipse,#fff9d988,#9c8cff44 35%,transparent 70%);filter:blur(20px);z-index:-1;animation:haloPulse 2s ease-in-out infinite alternate}
+@keyframes haloPulse{to{transform:scale(1.2);opacity:.6}}
+
+/* VƯỜN */
+.garden{background:radial-gradient(ellipse at 50% 45%,#f9b7d6,#7756a5 30%,#26366a 70%,#10172f)}
+.moon{position:absolute;width:100px;height:100px;border-radius:50%;right:13%;top:16%;background:radial-gradient(circle at 35% 30%,#fff,#ffe8c2 45%,#f6a9b7);box-shadow:0 0 45px #ffe4d6,0 0 100px #ffb7d988}
+.garden-hill{position:absolute;bottom:-15%;width:130%;height:48%;left:-15%;border-radius:50% 50% 0 0;background:linear-gradient(#397d77,#123c4b 80%);box-shadow:0 -20px 60px #85d6bd55}
+.garden-hill.back{bottom:3%;left:-30%;width:160%;height:32%;background:linear-gradient(#65558c,#30405e);opacity:.8}
+.tree{position:absolute;bottom:15%;width:90px;height:220px;transform-origin:bottom;animation:treeSway 6s ease-in-out infinite alternate}
+.tree:before{content:"";position:absolute;bottom:0;left:42px;width:13px;height:130px;background:linear-gradient(90deg,#382c3a,#a16a51);border-radius:20px}
+.tree:after{content:"";position:absolute;width:130px;height:140px;left:-18px;top:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7b8d6,#a35d9d 55%,#345b6d);box-shadow:inset -12px -15px 25px #171c46,0 0 20px #f7b8d655}
+.tree.t1{left:2%;transform:scale(.85)}.tree.t2{right:0;transform:scale(1.15);animation-delay:-2s}
+@keyframes treeSway{to{rotate:3deg}}
+.flower{position:absolute;bottom:9%;font-size:clamp(25px,7vw,42px);filter:drop-shadow(0 0 12px #ffb9df);animation:flowerFloat 4s ease-in-out infinite alternate}
+@keyframes flowerFloat{to{transform:translateY(-13px) rotate(8deg)}}
+
+/* THÁC PHA LÊ */
+.waterfall{background:linear-gradient(#183a71,#58b5d2 45%,#122e54)}
+.waterfall-sky{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 28%,#d8ffff77,transparent 45%)}
+.wf-mountain{position:absolute;bottom:18%;width:0;height:0;border-left:45vw solid transparent;border-right:45vw solid transparent;border-bottom:48vh solid #234a70;filter:drop-shadow(0 0 20px #75d9ef55)}
+.wf-mountain.left{left:-35%;border-bottom-color:#183c65}.wf-mountain.right{right:-35%;border-bottom-color:#315d7d;transform:scale(.9)}
+.fall{position:absolute;top:22%;left:50%;width:27%;height:48%;transform:translateX(-50%);background:linear-gradient(90deg,#5ac8ed22,#e7ffff,#72dcff99,#baf7ff);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);filter:blur(2px);box-shadow:0 0 45px #8deaff;animation:fallShimmer 2s linear infinite}
+@keyframes fallShimmer{50%{filter:brightness(1.5) blur(3px)}}
+.fall2{position:absolute;top:28%;left:18%;width:12%;height:40%;background:linear-gradient(90deg,transparent,#baf8ff99,transparent);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);filter:blur(4px)}
+.wf-pool{position:absolute;bottom:8%;left:-15%;width:130%;height:27%;border-radius:50%;background:radial-gradient(ellipse,#9ff6ff,#2a8bb2 45%,#102e5b 75%);box-shadow:0 -15px 40px #a9f7ff88;animation:poolRipple 5s ease-in-out infinite alternate}
+@keyframes poolRipple{to{transform:scaleY(1.08)}}
+.crystal{position:absolute;bottom:15%;width:35px;height:95px;clip-path:polygon(50% 0,100% 35%,75% 100%,25% 100%,0 35%);background:linear-gradient(90deg,#70dff7,#f4ffff,#5da9ed);filter:drop-shadow(0 0 16px #9ff5ff);animation:crystalGlow 3s ease-in-out infinite alternate}
+@keyframes crystalGlow{to{filter:brightness(1.6) drop-shadow(0 0 25px #bafaff)}}
+
+/* THIÊN HÀ */
+.galaxy{background:radial-gradient(ellipse at 50% 50%,#6b3a9c,#251a60 42%,#090d2b 80%)}
+.galaxy-nebula{position:absolute;width:160%;height:45%;top:25%;left:-30%;transform:rotate(-18deg);background:linear-gradient(90deg,transparent,#a85cc966,#5f9cff77,#e66eb966,transparent);filter:blur(30px);animation:nebulaMove 16s ease-in-out infinite alternate}
+@keyframes nebulaMove{to{transform:translateX(10%) rotate(-12deg) scale(1.1)}}
+.planet{position:absolute;border-radius:50%;box-shadow:inset -20px -15px 35px #080b2b,0 0 50px #c18aff77}
+.planet.one{width:115px;height:115px;top:22%;right:12%;background:radial-gradient(circle at 30% 25%,#f9d4ff,#ad7bd8 45%,#44347e)}
+.planet.two{width:65px;height:65px;bottom:23%;left:12%;background:radial-gradient(circle at 30% 25%,#c2faff,#4d86cd 55%,#192b65)}
+.planet-ring{position:absolute;width:170px;height:45px;top:33%;right:4%;border:5px solid #f3c9ff99;border-radius:50%;transform:rotate(-20deg);box-shadow:0 0 15px #f2b8ff}
+.galaxy-mountain{position:absolute;bottom:-8%;width:0;height:0;border-left:55vw solid transparent;border-right:55vw solid transparent;border-bottom:38vh solid #181a4d;filter:drop-shadow(0 -10px 20px #a66cff55)}
+.galaxy-mountain.right{right:-35%;border-bottom-color:#28215f;transform:scale(.8)}
+
+/* VƯƠNG QUỐC MÂY */
+.cloudworld{background:linear-gradient(#79b7e8,#f6c8e6 60%,#fff0d6)}
+.cloud-sun{position:absolute;top:13%;left:50%;transform:translateX(-50%);width:115px;height:115px;border-radius:50%;background:radial-gradient(circle,#fff,#fff0bf 50%,#ffc7d4);box-shadow:0 0 45px #fff,0 0 120px #ffe7bd}
+.cloud{position:absolute;width:280px;height:90px;border-radius:100px;background:linear-gradient(#fff,#e9e9ff 75%,#b7c9e7);filter:drop-shadow(0 12px 12px #6b7eaa55);animation:cloudDrift 18s ease-in-out infinite alternate}
+.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud:before{width:125px;height:125px;left:35px;top:-55px}.cloud:after{width:155px;height:155px;right:25px;top:-75px}
+.cloud.c1{top:37%;left:-90px}.cloud.c2{top:51%;right:-100px;transform:scale(1.3);animation-delay:-6s}.cloud.c3{bottom:9%;left:20%;transform:scale(1.6);animation-delay:-10s}
+@keyframes cloudDrift{to{translate:45px -10px}}
+.cloud-castle{position:absolute;bottom:24%;left:50%;transform:translateX(-50%);width:190px;height:155px;background:linear-gradient(90deg,#fff0d7,#fff,#d5d7f5);clip-path:polygon(0 100%,0 45%,18% 45%,18% 20%,30% 20%,30% 45%,40% 45%,40% 0,60% 0,60% 45%,72% 45%,72% 20%,84% 20%,84% 45%,100% 45%,100% 100%);filter:drop-shadow(0 0 25px #fff)}
+
+/* CUNG ĐIỆN */
+.palaceworld{background:radial-gradient(ellipse at 50% 35%,#fff2c2,#e5a96d 23%,#75518c 55%,#1a1b48)}
+.light-rays{position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 40%,#fff8d522 0deg,#fff8d500 8deg,#fff8d522 16deg);animation:rayTurn 60s linear infinite;opacity:.7}
+@keyframes rayTurn{to{transform:rotate(360deg)}}
+.palace-building{position:absolute;bottom:17%;left:50%;transform:translateX(-50%);width:min(78vw,440px);height:37%;background:linear-gradient(90deg,#81513d,#f5d28d 30%,#fff1c5 50%,#b17a51 80%,#51334b);clip-path:polygon(0 100%,0 40%,10% 40%,10% 25%,18% 25%,18% 40%,25% 40%,25% 15%,35% 15%,35% 0,65% 0,65% 15%,75% 15%,75% 40%,82% 40%,82% 25%,90% 25%,90% 40%,100% 40%,100% 100%);box-shadow:0 0 50px #ffe8a5}
+.palace-floor{position:absolute;bottom:-10%;left:-20%;width:140%;height:28%;border-radius:50%;background:linear-gradient(#f8dba1,#76547c 60%,#24264e);box-shadow:0 -15px 40px #ffe5a277}
+.palace-column{position:absolute;bottom:17%;width:14px;height:24%;background:linear-gradient(90deg,#a66d43,#fff0c0,#b17c4f);box-shadow:0 0 15px #ffe8ad}
+.palace-column.a{left:23%}.palace-column.b{right:23%}
+
+#transition{position:absolute;inset:0;z-index:80;background:#fff7dc;opacity:0;pointer-events:none;transition:opacity .18s}
+#transition.flash{opacity:1}
+
+/* TRANG 7 */
+#page7{background:linear-gradient(#080e35,#35245d 45%,#071b35)}
+.final-sky{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#f7a5cb44,transparent 48%),linear-gradient(#080e35,#302052 60%,#071c35)}
+.final-content{top:5%}
+.final-content h1{font-size:clamp(38px,9vw,65px);color:#ffe6a1;text-shadow:0 0 30px #ffcc62,0 5px 20px #000}
+#finalName{font-family:'Cinzel',serif;font-size:clamp(29px,7vw,46px);font-weight:700;color:#fff1c9;margin:10px 0;text-shadow:0 0 22px #ffdb91}
+.final-content p{font-size:clamp(17px,4vw,22px)}
+.river-scene{position:absolute;inset:0;z-index:5}
+.horizon{position:absolute;bottom:34%;left:-10%;width:120%;height:26%;border-radius:50% 50% 0 0;background:linear-gradient(#31466c,#172d4e);box-shadow:0 -15px 40px #d28acb55}
+.bridge{position:absolute;bottom:27%;left:50%;transform:translateX(-50%);width:90%;height:18%;z-index:3;filter:drop-shadow(0 0 12px #ffd58a)}
+.river{position:absolute;bottom:0;width:100%;height:36%;background:linear-gradient(#285c80,#102e53 60%,#071b35);overflow:hidden}
+.river:before{content:"";position:absolute;top:12%;left:-20%;width:140%;height:5px;background:linear-gradient(90deg,transparent,#a7eaffaa,transparent);filter:blur(5px);animation:waterLine 6s linear infinite}
+@keyframes waterLine{to{transform:translateX(30%)}}
+.water-shine{position:absolute;width:130px;height:3px;background:#a9eaff;border-radius:50%;filter:blur(3px);animation:waterShine 4s ease-in-out infinite alternate}
+@keyframes waterShine{to{transform:translateX(40px);opacity:.2}}
+.lotus{position:absolute;bottom:10%;font-size:clamp(28px,7vw,45px);z-index:6;filter:drop-shadow(0 0 12px #ff9bc8);animation:lotusFloat 5s ease-in-out infinite alternate}
+@keyframes lotusFloat{to{transform:translateY(-10px) rotate(8deg)}}
+#fireworks{position:absolute;inset:0;z-index:10;width:100%;height:100%;pointer-events:none}
+
+@media(max-height:700px){
+ .content{top:3%}
+ .eyebrow{font-size:12px;margin-bottom:8px}
+ .content h1{font-size:clamp(26px,6.5vw,39px);margin-bottom:10px}
+ .content p{font-size:clamp(15px,3.8vw,19px);line-height:1.48}
+ .signature{font-size:12px;margin-top:9px}
+ .portal{height:32vh;min-height:160px;top:62%}
+ #nextBtn{bottom:11px;padding:12px 25px;font-size:13px}
+ #pageCount{bottom:17px}
+ .final-content{top:3%}
+ .final-content h1{font-size:clamp(32px,8vw,48px)}
+ .final-content p{font-size:15px;line-height:1.45}
+ .river{height:31%}
+}
+@media(min-width:700px){
+ .content{top:6%}
+ .content h1{font-size:48px}
+ .content p{font-size:22px}
+ .portal{width:230px;height:310px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<section class="page active" id="page1">
+ <div class="intro-stars"></div>
+ <div class="intro-title"><h1>THE MAGIC OF 2027</h1><p>MỘT HÀNH TRÌNH ĐẶC BIỆT ĐANG CHỜ BẠN</p></div>
+ <div class="intro-door"><div class="door-frame"><div class="door-inner"></div></div></div>
+ <div class="door-input">
+  <input id="recipient" type="text" maxlength="35" placeholder="Nhập tên người nhận lời chúc...">
+  <button id="startBtn">MỞ CÁNH CỬA ✨</button>
+  <div id="nameError"></div>
+ </div>
+</section>
+
+<section class="page" id="page2">
+ <div class="scene garden">
+  <div class="moon"></div><div class="garden-hill back"></div><div class="tree t1"></div><div class="tree t2"></div><div class="garden-hill"></div>
+  <div class="flower" style="left:9%">🌸</div><div class="flower" style="left:26%;bottom:15%">🌷</div><div class="flower" style="right:18%">🌺</div><div class="flower" style="right:5%;bottom:18%">🌼</div>
+ </div>
+ <div class="content"><div class="eyebrow">WORLD 01 · ENCHANTED GARDEN</div><h1>MỘT NĂM MỚI ĐẦY SẮC HOA</h1><p>Mong rằng mỗi ngày trong năm mới đều mang đến cho bạn những niềm vui nhỏ bé. Hãy để những điều tốt đẹp nở rộ trong cuộc sống, và luôn tìm thấy lý do để mỉm cười.</p><div class="signature">MAY YOUR DAYS BLOOM</div></div>
+ <div class="portal"><div class="portal-halo"></div><div class="portal-frame"><div class="portal-light"></div><div class="door-leaf door-left"></div><div class="door-leaf door-right"></div></div></div>
+</section>
+
+<section class="page" id="page3">
+ <div class="scene waterfall">
+  <div class="waterfall-sky"></div><div class="wf-mountain left"></div><div class="wf-mountain right"></div><div class="fall"></div><div class="fall2"></div><div class="wf-pool"></div>
+  <div class="crystal" style="left:10%;height:100px"></div><div class="crystal" style="left:22%;height:65px"></div><div class="crystal" style="right:12%;height:120px"></div><div class="crystal" style="right:25%;height:75px"></div>
+ </div>
+ <div class="content"><div class="eyebrow">WORLD 02 · CRYSTAL WATERFALL</div><h1>LUÔN TỎA SÁNG THEO CÁCH CỦA BẠN</h1><p>Mong bạn luôn giữ được sự tự tin, mạnh mẽ và nhiệt huyết của riêng mình. Dù gặp bất kỳ thử thách nào, hãy tin rằng phía trước luôn có ánh sáng và những điều tốt đẹp đang chờ đón.</p><div class="signature">SHINE IN YOUR OWN WAY</div></div>
+ <div class="portal"><div class="portal-halo"></div><div class="portal-frame"><div class="portal-light"></div><div class="door-leaf door-left"></div><div class="door-leaf door-right"></div></div></div>
+</section>
+
+<section class="page" id="page4">
+ <div class="scene galaxy"><div class="galaxy-nebula"></div><div class="planet one"></div><div class="planet-ring"></div><div class="planet two"></div><div class="galaxy-mountain"></div><div class="galaxy-mountain right"></div></div>
+ <div class="content"><div class="eyebrow">WORLD 03 · THE GALAXY</div><h1>ƯỚC MƠ NÀO CŨNG CÓ THỂ BAY XA</h1><p>Chúc cho những ước mơ bạn ấp ủ sẽ từng bước trở thành hiện thực. Mong bạn luôn đủ can đảm để bắt đầu, đủ kiên trì để theo đuổi và đủ tin tưởng để chạm đến những điều mình mong muốn.</p><div class="signature">DREAM BEYOND THE STARS</div></div>
+ <div class="portal"><div class="portal-halo"></div><div class="portal-frame"><div class="portal-light"></div><div class="door-leaf door-left"></div><div class="door-leaf door-right"></div></div></div>
+</section>
+
+<section class="page" id="page5">
+ <div class="scene cloudworld"><div class="cloud-sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud-castle"></div><div class="cloud c3"></div></div>
+ <div class="content"><div class="eyebrow">WORLD 04 · KINGDOM OF CLOUDS</div><h1>BÌNH YÊN VÀ HẠNH PHÚC</h1><p>Mong năm mới sẽ mang đến cho bạn thật nhiều khoảnh khắc bình yên bên những người thân yêu. Chúc bạn có thêm những kỷ niệm đẹp, những tiếng cười thật vui và một trái tim luôn tràn đầy hạnh phúc.</p><div class="signature">PEACEFUL DAYS · HAPPY HEART</div></div>
+ <div class="portal"><div class="portal-halo"></div><div class="portal-frame"><div class="portal-light"></div><div class="door-leaf door-left"></div><div class="door-leaf door-right"></div></div></div>
+</section>
+
+<section class="page" id="page6">
+ <div class="scene palaceworld"><div class="light-rays"></div><div class="palace-floor"></div><div class="palace-building"></div><div class="palace-column a"></div><div class="palace-column b"></div></div>
+ <div class="content"><div class="eyebrow">WORLD 05 · PALACE OF LIGHT</div><h1>MỘT NĂM THẬT RỰC RỠ</h1><p>Chúc bạn có một năm mới học tập thật tốt, luôn khỏe mạnh, gặp nhiều may mắn và đạt được những mục tiêu mình đã đặt ra. Mong mọi nỗ lực của bạn đều được đền đáp bằng những thành quả xứng đáng.</p><div class="signature">YOUR BRIGHTEST YEAR</div></div>
+ <div class="portal"><div class="portal-halo"></div><div class="portal-frame"><div class="portal-light"></div><div class="door-leaf door-left"></div><div class="door-leaf door-right"></div></div></div>
+</section>
+
+<section class="page" id="page7">
+ <div class="final-sky"></div>
+ <div class="content final-content"><div class="eyebrow">A NEW BEGINNING · 2027</div><h1>HAPPY NEW YEAR</h1><div id="finalName"></div><p>Chúc bạn một năm 2027 thật nhiều niềm vui, bình an và những điều tuyệt vời. Cảm ơn vì đã cùng bước qua hành trình nhỏ này. Chúc mọi điều tốt đẹp sẽ đến với bạn! ✨</p></div>
+ <div class="river-scene">
+  <div class="horizon"></div>
+  <svg class="bridge" viewBox="0 0 600 140" preserveAspectRatio="none">
+   <defs><linearGradient id="bridgeGold" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#a66c42"/></linearGradient></defs>
+   <path d="M20 100 Q300 -5 580 100" fill="none" stroke="url(#bridgeGold)" stroke-width="13"/><path d="M20 100 Q300 5 580 100" fill="none" stroke="#fff0bc" stroke-width="3"/><path d="M20 100 L580 100" stroke="#e7b66d" stroke-width="7"/>
+   <path d="M90 76 L90 100 M150 49 L150 100 M210 32 L210 100 M270 23 L270 100 M330 23 L330 100 M390 32 L390 100 M450 49 L450 100 M510 76 L510 100" stroke="#f8d99a" stroke-width="4"/>
+  </svg>
+  <div class="river"><div class="water-shine" style="top:20%;left:10%"></div><div class="water-shine" style="top:40%;left:55%;animation-delay:-2s"></div><div class="water-shine" style="top:65%;left:30%;animation-delay:-1s"></div></div>
+  <div class="lotus" style="left:7%;bottom:12%">🪷</div><div class="lotus" style="left:23%;bottom:7%;animation-delay:-2s">🪷</div><div class="lotus" style="left:43%;bottom:15%;animation-delay:-1s">🪷</div><div class="lotus" style="right:8%;bottom:10%;animation-delay:-3s">🪷</div><div class="lotus" style="right:27%;bottom:6%;animation-delay:-1.5s">🪷</div><div class="lotus" style="right:44%;bottom:3%;animation-delay:-2.5s">🪷</div><div class="lotus" style="left:4%;bottom:28%;animation-delay:-2s">🪷</div><div class="lotus" style="right:5%;bottom:27%;animation-delay:-3s">🪷</div>
+ </div>
+ <canvas id="fireworks"></canvas>
+</section>
+
+<div id="transition"></div>
+<button id="nextBtn" style="display:none">TIẾP TỤC ✦</button>
+<div id="pageCount" style="display:none">1 / 7</div>
+</div>
+
+<audio id="music" loop><source src="music.mp3" type="audio/mpeg"></audio>
+
+<script>
+const pages=[...document.querySelectorAll('.page')];
+const nextBtn=document.getElementById('nextBtn');
+const pageCount=document.getElementById('pageCount');
+const transition=document.getElementById('transition');
+const music=document.getElementById('music');
+let current=0,busy=false,fireworksStarted=false;
+
+function showPage(index){
+ pages.forEach((p,i)=>p.classList.toggle('active',i===index));
+ current=index;
+ pageCount.textContent=(index+1)+' / 7';
+ if(index>=1&&index<=5){
+  nextBtn.style.display='block';
+  nextBtn.textContent='TIẾP TỤC ✦';
+ }else if(index===6){
+  nextBtn.style.display='block';
+  nextBtn.textContent='CHÚC MỪNG NĂM MỚI ✨';
+  startFireworks();
+ }else nextBtn.style.display='none';
+}
+
+function makeSparkles(page){
+ for(let i=0;i<24;i++){
+  const s=document.createElement('i');
+  s.className='spark';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.setProperty('--duration',(4+Math.random()*7)+'s');
+  s.style.setProperty('--delay',(-Math.random()*8)+'s');
+  page.appendChild(s);
+ }
+}
+pages.forEach((p,i)=>{if(i>0&&i<6)makeSparkles(p)});
+
+/* CHUYỂN CẢNH NHANH KHOẢNG 1 GIÂY */
+function nextPage(){
+ if(busy||current===0||current===6)return;
+ busy=true;
+ const oldPage=pages[current];
+ const portal=oldPage.querySelector('.portal');
+ const scene=oldPage.querySelector('.scene');
+
+ // 0ms: mở hai cánh cửa
+ portal.classList.add('open');
+
+ // 220ms: cảnh vật tiến về phía camera
+ setTimeout(()=>{scene.style.transform='scale(1.22)'},180);
+
+ // 420ms: camera lao xuyên qua cổng
+ setTimeout(()=>portal.classList.add('travel'),400);
+
+ // 780ms: ánh sáng phủ màn hình
+ setTimeout(()=>transition.classList.add('flash'),760);
+
+ // 1000ms: xuất hiện thế giới kế tiếp
+ setTimeout(()=>{
+  scene.style.transform='';
+  portal.classList.remove('open','travel');
+  showPage(current+1);
+  setTimeout(()=>{
+   transition.classList.remove('flash');
+   busy=false;
+  },120);
+ },1000);
+}
+nextBtn.addEventListener('click',nextPage);
+
+document.getElementById('startBtn').addEventListener('click',()=>{
+ const input=document.getElementById('recipient');
+ const error=document.getElementById('nameError');
+ const name=input.value.trim();
+ if(!name){error.textContent='Bạn hãy nhập tên người nhận trước nhé!';input.focus();return}
+ document.getElementById('finalName').textContent='Gửi '+name+' 💖';
+ music.volume=.55;
+ music.play().catch(()=>{});
+ const door=document.querySelector('.intro-door');
+ door.style.transition='transform .9s ease,opacity .85s ease';
+ door.style.transform='scale(3.2) rotateX(8deg)';
+ door.style.opacity='0';
+ transition.classList.add('flash');
+ setTimeout(()=>{
+  showPage(1);
+  transition.classList.remove('flash');
+ },900);
+});
+document.getElementById('recipient').addEventListener('keydown',e=>{
+ if(e.key==='Enter')document.getElementById('startBtn').click();
+});
+
+/* PHÁO HOA */
+const canvas=document.getElementById('fireworks');
+const ctx=canvas.getContext('2d');
+let W=0,H=0,particles=[];
+function resizeCanvas(){
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ W=innerWidth;H=innerHeight;
+ canvas.width=W*dpr;canvas.height=H*dpr;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+addEventListener('resize',resizeCanvas);resizeCanvas();
+
+function burst(x,y){
+ const colors=['#ffe8a3','#ff91cb','#9ceaff','#ffffff','#d8a5ff','#ffb66b'];
+ const color=colors[Math.floor(Math.random()*colors.length)];
+ const count=75+Math.floor(Math.random()*35);
+ for(let i=0;i<count;i++){
+  const angle=Math.PI*2*i/count,speed=1.2+Math.random()*4.2;
+  particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:1,decay:.008+Math.random()*.012,size:1+Math.random()*2.5,color});
+ }
+}
+function animateFireworks(){
+ ctx.clearRect(0,0,W,H);
+ for(let i=particles.length-1;i>=0;i--){
+  const p=particles[i];
+  p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.992;p.vy*=.992;p.life-=p.decay;
+  if(p.life<=0){particles.splice(i,1);continue}
+  ctx.globalAlpha=p.life;ctx.fillStyle=p.color;ctx.shadowBlur=12;ctx.shadowColor=p.color;
+  ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+ }
+ ctx.globalAlpha=1;ctx.shadowBlur=0;
+ requestAnimationFrame(animateFireworks);
+}
+function startFireworks(){
+ if(fireworksStarted)return;
+ fireworksStarted=true;
+ burst(W*.5,H*.34);burst(W*.25,H*.26);burst(W*.75,H*.24);
+ setInterval(()=>{
+  if(current===6)burst(W*(.12+Math.random()*.76),H*(.15+Math.random()*.4));
+ },550);
+ animateFireworks();
+}
+</script>
+</body>
+</html>
